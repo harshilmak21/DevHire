@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Available Gigs</h1>
+
+    <form action="/home/Dev/search" method="GET">
+        <input type="text" name="tech" placeholder="Search By Tech Stack">
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+    <% for(let gig of allgigs){ %>
+        <div style="border:1px solid #ccc; margin : 10px; padding:10px;">
+            <h3><%=gig.Task%></h3>
+            <p><strong>University:</strong> <%= gig.University %></p>
+            <p><strong>Stack:</strong> <%= gig.Tech_stack %></p>
+            <p><strong>Pay:</strong> $<%= gig.per_hour_pay %>/hr</p>
+            <p><strong>Deadline:</strong> <%= gig.Dead_line %></p>
+        
+        
+            <form action="/gigs/<%= gig._id %>/accept?_method=PATCH" method="POST">
+                <label for="dev_id_<%=gig._id%>">Enter Your Dev Id</label>
+                <input type="text" name="developer_id" id="dev_id_<%=gig._id%>" placeholder="Enter Your Developer Id" required>
+                <button type="submit" >
+                    SELECT THIS GIG
+                </button>
+            </form>
+        </div>
+    <% } %>
+  
+    
+</body>
+</html>

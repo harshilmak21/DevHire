@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Gig's for Employer <%=gigs.Employer_id%></title>
+</head>
+<body>
+    <h1>EDIT YOUR GIG</h1>
+    <% gigs.forEach(gig=>{%>
+        <div style="border: 1px solid #ccc; margin-bottom: 10px ;padding:10px;">
+            <ul>
+                <li>Employer ID : <%=gig.Employer_id%></li>
+                <li>Name : <%=gig.User_name%></li>
+                <li>University : <%=gig.University%></li>
+                <li>Tech Stack : <%=gig.Tech_stack%></li>
+                <li>Task</li> : <%=gig.Task%></li>
+                <li>Dead Line : <%=gig.Dead_line%></li>
+                <li>Per hour pay : <%=gig.per_hour_pay%></li>
+                <li>Status : <%=gig.Status%></li>
+                <li>Dev id : <%=gig.Dev_id%></li>
+            </ul>
+            <a href="/home/<%=gig.Employer_id%>/edit">Edit Gig</a>
+        </div>
+    <% }) %>
+    <a href="/home">back to home page</a>
+
+    <form action="/home/<%=gigs.Employer_id%>?method = DELETE" method="post">
+        <button>Delete</button>
+    </form>
+
+    
+</body>
+</html> 

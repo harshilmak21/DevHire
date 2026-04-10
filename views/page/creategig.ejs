@@ -1,0 +1,55 @@
+<!-- 
+INFO TO CREATE A GIG
+    -User Name
+    -University
+    -Required Tech Stack
+    -Problem Statement
+    -Dead Line
+    -per Hour pay
+    -STATUS (enum) : ACCEPTED OR PENDING -->
+    <!-- -developer id when assigned -->
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create gig</title>
+</head>
+<body> 
+    <h1>Create Your Gig</h1>
+    <form action="/home" method="POST">
+
+        <lable for="Employer_id">Employer Id</lable>
+        <input type="text" name="Employer_id" id="Employer_id" placeholder="Enter Employer_id">
+
+        <label for="name" >Enter Devv name</label>
+        <input type="text" name="name" id="name" placeholder="enter name">
+        <label for="univerity">University Name</label>
+        <input type="text" name="university" id="university">
+
+        <label for="tech_stack">Tech Stack</label>
+        <input type="text" name="tech_stack" id="tech_stack" placeholder="enter tech stack">
+
+        <label for="p_statement">Problem Statement</label>
+        <textarea name="p_statement" id="p_statement" placeholder="Describe the problem" rows="4" cols="50"></textarea>
+
+        <label for="dead_line"> DEad Line</label>
+        <input type="text" name="dead_line" id="dead_line">
+
+        <label for="pay">Per Hour Pay $</label>
+        <input type="Number" name="pay" id="pay">
+
+        <label for="status"> Status</label>
+        <select name="status" id="status" required>
+            <option value="">--Select--</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+        </select>
+
+        <input type="submit">
+    </form>
+    
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Your Gig</h1>
+
+    <% for(let gig of gigs) {%>
+            <form action="/home/<%=gig.Employer_id%>?_method=PUT" method="POST">
+                <h3>Gig ID: <%= gig.Employer_id %></h3>
+
+                <label for="university">University</label>
+                <input type="text" name="university" id="university" value="<%= gig.University %>">
+            
+                <br><br>
+
+                <label for="pay">Per Hour Pay in $</label>
+                <input type="number" name="pay" id="pay" value="<%= gig.per_hour_pay %>">
+                
+                <br><br>
+                
+                <label for="status">Status</label>
+                <select name="status" id="status" required>
+                    <option value="pending" <%= gig.Status === 'pending' ? 'selected' : '' %>>Pending</option>
+                    <option value="accepted" <%= gig.Status === 'accepted' ? 'selected' : '' %>>Accepted</option>
+                    <option value="rejected" <%= gig.Status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                </select>
+
+                <br><br>
+
+                <label for="dead_line">Dead Line</label>
+                <input type="text" name="dead_line" id="dead_line" value="<%= gig.Dead_line %>">
+
+                <br><br>
+
+                <label for="p_statement">Problem Statement</label>
+                <textarea name="p_statement" id="p_statement" rows="4" cols="50"><%= gig.Task %></textarea>
+
+                <br><br>
+
+                <label for="tech_stack">Tech Stack</label>
+                <input type="text" name="tech_stack" id="tech_stack" value="<%= gig.Tech_stack %>">
+
+                <br><br>
+
+                <button type="submit">UPDATE THIS GIG</button>
+            </form>
+        <% } %>
+</body>
+</html>
+
+<!-- Employer_id : 'a123',
+User_name: "Harshil",
+University: "Gujarat Technological University",
+Tech_stack: "MERN, Tailwind CSS",
+Task: "Fixing authentication middleware bugs in a student portal project.",
+Dead_line: "2026-04-15",
+per_hour_pay: 15,
+Status: "pending",
+Dev_id: '507f1f77bcf86cd799439011'
+}, -->
